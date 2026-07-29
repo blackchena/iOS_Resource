@@ -167,6 +167,7 @@ async function main(gitlabUrl, token, month, topN, threshold, targetBranch) {
 
         if (isMatched) {
           branchActivity.push({
+            projectId: project.id,
             project: project.path_with_namespace,
             creator: creatorName,
             branch: branch.name,
@@ -203,6 +204,7 @@ async function main(gitlabUrl, token, month, topN, threshold, targetBranch) {
   console.log(`${month} 月初第一次提交到月末最后一次提交的 diff（新增/修改/删除）超过 ${threshold} 的 ${topN} 个分支:\n`);
   result.forEach((item, i) => {
     console.log(`${i + 1}. ${item.project} / ${item.branch}`);
+    console.log(`   项目 ID: ${item.projectId}`);
     console.log(`   仓库创建者: ${item.creator}`);
     console.log(`   月内提交数: ${item.commitCount}`);
     console.log(`   区间 diff 新增/修改/删除: ${item.diffStats.addedLines}/${item.diffStats.modifiedLines}/${item.diffStats.deletedLines}`);
@@ -217,7 +219,7 @@ program
   .requiredOption('-t, --token <token>', 'Private token')
   .requiredOption('-m, --month <month>', 'Target month (YYYY-MM)')
   .option('-n, --top <number>', 'Top active branches count', '10')
-  .option('-s, --threshold <number>', 'Changed lines threshold per commit', '100')
+  .option('-s, --threshold <number>', 'Changed lines threshold per commit', '500')
   .option('-b, --branch <name>', 'Only analyze the specified branch name')
   .parse();
 

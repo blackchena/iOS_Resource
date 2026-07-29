@@ -385,6 +385,10 @@
 - [Trending Color Palettes - Coolors](https://coolors.co/palettes/trending)
 - [Dribbble - Discover the World’s Top Designers & Creative Professionals](https://dribbble.com/)
 
+### codereview@
+
+- [tirth8205/code-review-graph: Local-first code intelligence graph for MCP and CLI. Builds a persistent map of your codebase so AI coding tools read only what matters, with benchmarked context reductions on reviews and large-repo workflows.](https://github.com/tirth8205/code-review-graph)
+
 
 ### Shader@着色器@
 
@@ -393,6 +397,10 @@
 - [PlayCanvas Examples](https://playcanvas.com/examples/#/misc/hello-world)
 - [Shader Editor](https://playcanvas.com/shader-editor)
 - [Godot Shaders - Make your games beautiful!](https://godotshaders.com/)
+
+#### appsflyer@
+
+- [appsflyersdk.github.io/appsflyer-sample-app-smartscript-demo-page/](https://appsflyersdk.github.io/appsflyer-sample-app-smartscript-demo-page/) 落地页smart script使用demo
 
 
 ### 3D@渲染引擎@2D@
