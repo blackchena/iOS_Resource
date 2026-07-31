@@ -15,23 +15,24 @@ describe('buildToolList (index.js)', () => {
   describe('no input - show all tools', () => {
     it('should return all registered tools when input is empty', () => {
       const items = buildToolList('');
-      expect(items).toHaveLength(6);
+      expect(items).toHaveLength(7);
       expect(items[0].uid).toBe('unicode-decode');
       expect(items[1].uid).toBe('unicode-encode');
       expect(items[2].uid).toBe('img-convert');
       expect(items[3].uid).toBe('img-resize');
       expect(items[4].uid).toBe('img-index-generate');
       expect(items[5].uid).toBe('news-rss-summary');
+      expect(items[6].uid).toBe('bcrypt-hash');
     });
 
     it('should return all registered tools when input is undefined', () => {
       const items = buildToolList(undefined);
-      expect(items).toHaveLength(6);
+      expect(items).toHaveLength(7);
     });
 
     it('should return all registered tools when input is whitespace', () => {
       const items = buildToolList('   ');
-      expect(items).toHaveLength(6);
+      expect(items).toHaveLength(7);
     });
 
     it('each tool item should have correct fields', () => {
@@ -164,6 +165,14 @@ describe('handleToolInput (tool-handler.js)', () => {
       expect(items).toHaveLength(1);
       expect(items[0].uid).toBe('encoded');
       expect(items[0].title).toContain('🔤');
+    });
+
+    it('should route to bcrypt-hash tool and return a valid bcrypt hash', async () => {
+      const items = await handleToolInput('bcrypt-hash password');
+      expect(items).toHaveLength(1);
+      expect(items[0].uid).toBe('bcrypt-hashed');
+      expect(items[0].arg).toMatch(/^\$2[aby]\$10\$/);
+      expect(items[0].title).toContain(items[0].arg);
     });
 
     it('should pass empty string to tool when no user input after tool ID', async () => {

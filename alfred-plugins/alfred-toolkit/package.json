@@ -19,6 +19,7 @@
   "license": "MIT",
   "dependencies": {
     "alfy": "^2.1.0",
+    "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",
     "png-to-ico": "^3.0.1",
     "rss-parser": "^3.13.0",

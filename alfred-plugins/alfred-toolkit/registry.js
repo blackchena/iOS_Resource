@@ -42,6 +42,13 @@ export const tools = [
     description: '抓取 RSS 技术资讯并使用 New API 生成 Markdown 摘要报告',
     icon: { path: 'icons/image.png' },
     module: './tools/news-rss-summary.js'
+  },
+  {
+    id: 'bcrypt-hash',
+    name: 'Bcrypt Hash',
+    description: '使用 bcryptjs 为文本生成安全的 bcrypt 哈希',
+    icon: { path: 'icons/encode.png' },
+    module: './tools/bcrypt-hash.js'
   }
 ];
 

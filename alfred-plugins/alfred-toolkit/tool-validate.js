@@ -62,16 +62,19 @@ async function validateInput(rawInput) {
   }
 
   const validation = await toolModule.validate(userInput, { toolId, tool, rawInput });
+  // handle：参数校验通过，直接调用工具的 handle 函数执行。
   if (!validation || validation.strategy === 'handle') {
     return handleToolInput(rawInput);
   }
 
+  // reject：参数校验不通过，仅展示错误或使用说明，不执行工具。
   if (validation.strategy === 'reject') {
     return Array.isArray(validation.items) && validation.items.length > 0
       ? validation.items
       : [buildGuideItem('⚠️ 参数校验失败', `工具: ${toolId}`)];
   }
 
+  // options：参数校验通过但存在多个可选项，展示选项供用户选择。
   if (validation.strategy === 'options') {
     if (!Array.isArray(validation.items) || validation.items.length === 0) {
       return [buildGuideItem('⚠️ 没有可用操作', `工具: ${toolId}`)];
@@ -82,6 +85,8 @@ async function validateInput(rawInput) {
     }));
   }
 
+  // confirm：参数校验通过，但工具执行可能产生文件或其他副作用；
+  // 先展示确认项，用户按回车后再把原始参数交给执行入口。
   if (validation.strategy === 'confirm') {
     const execInput = validation.execInput ? `${toolId} ${validation.execInput}`.trim() : rawInput;
     const items = [buildConfirmItem(execInput, tool.name, validation.summary || `参数: ${userInput}`)];

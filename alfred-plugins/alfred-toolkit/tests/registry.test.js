@@ -4,7 +4,7 @@ import { tools, findTool, filterTools } from '../registry.js';
 describe('registry', () => {
   describe('tools array', () => {
     it('should contain unicode-decode, unicode-encode and image tools', () => {
-      expect(tools).toHaveLength(6);
+      expect(tools).toHaveLength(7);
       const ids = tools.map(t => t.id);
       expect(ids).toContain('unicode-decode');
       expect(ids).toContain('unicode-encode');
@@ -12,6 +12,7 @@ describe('registry', () => {
       expect(ids).toContain('img-resize');
       expect(ids).toContain('img-index-generate');
       expect(ids).toContain('news-rss-summary');
+      expect(ids).toContain('bcrypt-hash');
     });
 
     it('each tool should have required fields', () => {
@@ -46,6 +47,12 @@ describe('registry', () => {
       expect(tool).toBeDefined();
       expect(tool.id).toBe('img-resize');
       expect(tool.name).toBe('Image Resize');
+    });
+
+    it('should find bcrypt-hash tool by id', () => {
+      expect(findTool('bcrypt-hash')).toMatchObject({
+        module: './tools/bcrypt-hash.js'
+      });
     });
 
     it('should find img-index-generate tool by id', () => {
