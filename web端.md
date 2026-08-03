@@ -508,6 +508,7 @@
 - [Quick start | Motion for JavaScript](https://motion.dev/docs/quick-start)
 - [chokcoco/iCSS: 不止于 CSS](https://github.com/chokcoco/iCSS?tab=readme-ov-file)
 - [cyntler/hamburger-react: Animated hamburger menu icons for React.js weighs only 1.5 KB.](https://github.com/cyntler/hamburger-react)菜单图标动画 
+- [simeydotme/pokemon-cards-css: A collection of advanced CSS styles to create realistic-looking effects for the faces of Pokemon cards.](https://github.com/simeydotme/pokemon-cards-css) 卡片动画
 
 #### 背景粒子动画@交互动画@
 
