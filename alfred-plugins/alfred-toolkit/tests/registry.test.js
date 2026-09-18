@@ -4,7 +4,7 @@ import { tools, findTool, filterTools } from '../registry.js';
 describe('registry', () => {
   describe('tools array', () => {
     it('should contain unicode-decode, unicode-encode and image tools', () => {
-      expect(tools).toHaveLength(7);
+      expect(tools).toHaveLength(8);
       const ids = tools.map(t => t.id);
       expect(ids).toContain('unicode-decode');
       expect(ids).toContain('unicode-encode');

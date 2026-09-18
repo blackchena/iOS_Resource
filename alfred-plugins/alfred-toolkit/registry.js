@@ -30,6 +30,13 @@ export const tools = [
     module: './tools/img-resize.js'
   },
   {
+    id: 'img-compress',
+    name: 'Image Compress',
+    description: '使用 Sharp 压缩图片为 WebP，可配置 quality 和 alphaQuality',
+    icon: { path: 'icons/image.png' },
+    module: './tools/img-compress.js'
+  },
+  {
     id: 'img-index-generate',
     name: 'Image Index Generate',
     description: '递归生成图片 ES Module 索引，写入 index.js 并复制到剪贴板',

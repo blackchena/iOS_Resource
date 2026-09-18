@@ -647,7 +647,9 @@
 - [sindresorhus/p-queue: Promise queue with concurrency control](https://github.com/sindresorhus/p-queue)
 
 
-### 视频@m3u8@
+### 视频@m3u8@video@
+
+- [webgl 实现透明视频 动画这里我们的核心目标是动画的背景可替换，比如说，这里的视频可以有背景色，像以下的图。 接下来 - 掘金](https://juejin.cn/post/6885673542642302984)
 
 ```
 var video = document.getElementById('videox');
